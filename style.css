@@ -552,3 +552,15 @@ body:has(.shell:not([hidden])) .packets { display: none; }
 .ping-reply { position: fixed; z-index: 85; pointer-events: none; white-space: nowrap; font: 0.8rem var(--mono); color: var(--bright);
               text-shadow: 0 0 8px var(--glow); animation: ping-reply 1.8s ease-out forwards; }
 @keyframes ping-reply { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-26px); } }
+
+/* ./mac: the Mac version's window, drawn in text. */
+.macwin { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #000; overflow: hidden; box-shadow: 0 0 24px var(--glow); max-width: 100%; }
+.macwin-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
+.macwin-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.macwin-bar span { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
+.macwin pre { margin: 0; padding: 0.9rem 1.1rem 1.1rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.45; color: var(--text); text-shadow: 0 0 6px var(--glow); overflow-x: auto; }
+.macwin .dim { color: var(--dim); }
+.macwin .hl { background: var(--text); color: var(--bg); text-shadow: none; }
+.macwin .caret { display: inline-block; width: 0.6em; height: 1.05em; vertical-align: -0.15em; background: var(--text); animation: macwin-blink 1.1s steps(1) infinite; }
+@keyframes macwin-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .macwin .caret { animation: none; } }

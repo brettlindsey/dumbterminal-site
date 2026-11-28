@@ -7,13 +7,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0A0F0A">
 <meta name="color-scheme" content="dark">
-<title>Dumb Terminal: your Mac on your iPhone and iPad</title>
-<meta name="description" content="Nothing to install on your Mac. Dumb Terminal puts your Mac on your iPhone and iPad using the Screen Sharing built into macOS. Free on your own network.">
+<title>Dumb Terminal: your Mac on your iPhone, iPad or another Mac</title>
+<meta name="description" content="Nothing to install on your Mac. Dumb Terminal puts your Mac on your iPhone, iPad or another Mac using the Screen Sharing built into macOS. Free on your own network.">
 <link rel="canonical" href="https://dumbterminal.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dumb Terminal">
-<meta property="og:title" content="Dumb Terminal: your Mac on your iPhone and iPad">
-<meta property="og:description" content="Nothing to install on your Mac. Dumb Terminal puts your Mac on your iPhone and iPad using the Screen Sharing built into macOS. Free on your own network.">
+<meta property="og:title" content="Dumb Terminal: your Mac on your iPhone, iPad or another Mac">
+<meta property="og:description" content="Nothing to install on your Mac. Dumb Terminal puts your Mac on your iPhone, iPad or another Mac using the Screen Sharing built into macOS. Free on your own network.">
 <meta property="og:url" content="https://dumbterminal.app/">
 <meta property="og:image" content="https://dumbterminal.app/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,7 +61,7 @@
       <pre class="boot" aria-hidden="true"></pre>
       <h1>Nothing to install on your&nbsp;Mac.<button class="cursor" type="button" data-shell aria-label="Open the command line"></button></h1>
       <script src="/headline.js"></script>
-      <p class="tagline">Your Mac on your iPhone and iPad.</p>
+      <p class="tagline">Your Mac on your iPhone, iPad or another&nbsp;Mac.</p>
     </div>
     <!-- The app on an iPhone, drawn in text: the Mac's screen in characters above the trackpad. textphone.js moves a
          fingertip on the trackpad and the pointer on the Mac. Without JavaScript or with Reduce Motion it stays still. -->
@@ -117,7 +117,7 @@
       </p>
       <!-- At launch: remove "hidden" so the App Store badge shows, and uncomment the Smart App Banner in <head>. -->
       <a class="store" href="https://apps.apple.com/app/id6838130064" hidden><img src="/img/app-store-badge.png" alt="Download on the App Store" width="185" height="55"></a>
-      <p class="note">iPhone and iPad with iOS 17 or later. Coming to the App Store.</p>
+      <p class="note">iPhone and iPad with iOS 17 or later, and Macs with macOS 14 or later. Coming to the App Store.</p>
     </div>
   </section>
 
@@ -149,6 +149,30 @@
       </div>
       <figure class="phone" data-intro>
         <img src="/img/screens/home.jpg" width="540" height="1174" loading="lazy" decoding="async" alt="Dumb Terminal’s home screen: “good evening”, three Macs nearby, a line to resume the Studio Mac, and two more Macs listed under ~/macs/away.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="mac">
+    <h2>./mac</h2>
+    <p class="lede">On a Mac, Dumb Terminal is one small window and a prompt.</p>
+    <div class="split">
+      <div class="term">
+        <p class="dim">% open -a "Dumb Terminal"</p>
+        <p>one prompt · a tab per mac</p>
+        <p class="dim">Your Macs are listed like <code>ls</code>. Type two letters, press Tab, then Return. Each Mac opens in a tab of its own, with nothing drawn over its screen. Shortcuts live in the menu bar.</p>
+      </div>
+      <figure class="macwin" role="img" aria-label="Dumb Terminal on a Mac: a small window listing Macs as the output of ls, with studio-mac highlighted and the prompt completing its name.">
+        <div class="macwin-bar" aria-hidden="true"><i></i><i></i><i></i><span>dumb terminal</span></div>
+<pre aria-hidden="true"><span class="dim">Last login: Sat Nov 28 09:58 on console</span>
+
+<span class="dim">% ls ~/macs</span>
+<span class="hl">studio-mac          up · 10 min ago</span>
+macbook-pro                      up
+<span class="dim">mac-mini                     asleep</span>
+office-imac                    away
+
+% st<span class="dim">udio-mac</span><span class="caret"></span></pre>
       </figure>
     </div>
   </section>
@@ -219,7 +243,7 @@
   <section class="block wrap" id="beta">
     <div class="panel beta">
       <h2>./beta</h2>
-      <p>Try the newest Dumb Terminal before it reaches the App Store. Away Access is included during the beta. Open this page on your iPhone or iPad and tap below. Apple’s TestFlight app does the rest.</p>
+      <p>Try the newest Dumb Terminal before it reaches the App Store. Away Access is included during the beta. Open this page on your iPhone, iPad or Mac and tap below. Apple’s TestFlight app does the rest.</p>
       <p class="soon">Seats are limited. If the beta is full, check back soon.</p>
       <p class="actions">
         <a class="button" href="https://testflight.apple.com/join/SDDhRjzf">./join-the-beta</a>
