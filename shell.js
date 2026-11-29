@@ -164,6 +164,19 @@
   document.querySelectorAll('[data-shell]').forEach(function (b) {
     b.addEventListener('click', function () { DT.shell.open(b); });
   });
+  // secrets.txt says "poke the clock": the footer's time opens the panel too, like the cursor under it.
+  var clockTime = document.querySelector('[data-clock]');
+  if (clockTime) {
+    var openFromClock = function () {
+      DT.shell.open(clockTime.parentNode.querySelector('[data-shell]') || undefined);
+    };
+    clockTime.setAttribute('role', 'button');
+    clockTime.setAttribute('tabindex', '0');
+    clockTime.addEventListener('click', openFromClock);
+    clockTime.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFromClock(); }
+    });
+  }
 
   // ---- Root: the prompt turns to #, and the page says so, with a way to the beta. ----
   DT.root = function () {
@@ -212,7 +225,7 @@
   reg(['ls'], function (cmd) {
     if (cmd === 'ls' || cmd === 'ls ~' || cmd === 'ls ~/' || cmd === 'ls -la' || cmd === 'ls -a') { say('macs/   screens/   pitch.txt   secrets.txt'); return; }
     if (cmd.indexOf('screen') > -1) { say('home.png   session.png   layouts.png   away.png'); return; }
-    say('studio      home   ready\nmacmini     home   asleep\nmacbook     away   via tailscale');
+    say('studio      home   up\nmacmini     home   asleep\nmacbook     away   via tailscale');
   });
   reg(['cat'], function (cmd) {
     if (cmd.indexOf('secret') > -1) printSecrets();
@@ -425,7 +438,7 @@
   reg(['vim', 'vi', 'nano', 'emacs'], function () { say('you are now stuck in an editor. type :q to escape.'); });
   reg([':q', ':wq', ':q!'], function () { say('freedom.'); });
   reg(['rm'], function (cmd) { say(cmd.indexOf('secret') > -1 ? 'and lose ' + secretLines.length + ' secrets? bold. no.' : 'nice try.'); });
-  reg(['man'], function () { say('see man dumbterminal, further down the page.'); });
+  reg(['man'], function () { say('see man dumbterminal on the home page.'); });
   reg(['hello', 'hi', 'hey'], function () { say('hi. try help.'); });
   reg(['history'], function () { say(history.map(function (h, i) { return (i + 1) + '  ' + h; }).join('\n')); });
   reg(['uname'], function () { say('DumbTerminal ttys-web 1.0 (no kernel, just vibes)'); });

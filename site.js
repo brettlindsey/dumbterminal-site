@@ -36,7 +36,7 @@
     if (window.matchMedia('(max-width: 600px)').matches) {
       return [
         [DT.prompt() + ' ls ~/macs', 'hi'],
-        ['studio      home   ready', ''],
+        ['studio      home   up', ''],
         [DT.prompt() + ' echo "$(cat pitch.txt)"', 'hi']
       ];
     }
@@ -45,7 +45,7 @@
     var lines = [
       ['Last login: ' + stamp + ' on ttys-web', ''],
       [DT.prompt() + ' ls ~/macs', 'hi'],
-      ['studio      home   ready', ''],
+      ['studio      home   up', ''],
       ['macmini     home   asleep', ''],
       ['macbook     away   via tailscale', ''],
       [DT.prompt() + ' echo "$(cat pitch.txt)"', 'hi']

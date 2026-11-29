@@ -21,8 +21,8 @@
     'Your Mac already knows how.',
     'Your Mac came with this.',
     'The Mac half is already done.',
-    'Installed on your Mac: nothing.',
-    'Zero installs. One tap.'
+    'Installed on the Mac you control: nothing.',
+    'Nothing to install over there.'
   ];
   var shuffled = function () {
     var deck = lines.map(function (_, i) { return i; });

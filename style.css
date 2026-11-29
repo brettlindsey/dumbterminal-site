@@ -203,7 +203,7 @@ html.js:not(.headline) .hero h1 { visibility: hidden; animation: headline-late 0
 .foot-grid { display: grid; grid-template-columns: auto 1fr; gap: 1rem 3rem; align-items: start; }
 @media (max-width: 640px) { .foot-grid { grid-template-columns: 1fr; } }
 .clock p { margin: 0; }
-.clock .time { font-size: 2.2rem; line-height: 1.2; color: var(--bright); text-shadow: 0 0 10px var(--glow); }
+.clock .time { font-size: 2.2rem; line-height: 1.2; color: var(--bright); text-shadow: 0 0 10px var(--glow); cursor: pointer; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-content: start; }
 .foot-links a { padding: 0.1rem 0.2rem; }
 .visits { grid-column: 1 / -1; margin: 0; }
