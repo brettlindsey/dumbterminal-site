@@ -188,6 +188,39 @@
     setInterval(tickWidgets, 15000);
   }
 
+  // ---- An old-school visit counter in the footer, home page only. It counts once per visit (a tab's session), not
+  // per reload, through Abacus, a free counting service: no cookies are sent or kept, and nothing but the count
+  // comes back. Only the live site counts, so local checks never touch it. If the count can't be had, it stays
+  // hidden. ----
+  var visits = document.querySelector('[data-visits]');
+  var showVisits = function (n) {
+    var odo = visits.querySelector('[data-odo]');
+    var digits = String(n);
+    while (digits.length < 6) digits = '0' + digits;
+    odo.textContent = '';
+    digits.split('').forEach(function (d) {
+      var cell = document.createElement('span');
+      cell.textContent = d;
+      odo.appendChild(cell);
+    });
+    odo.setAttribute('aria-label', String(n));
+    visits.hidden = false;
+  };
+  if (visits && /(^|\.)dumbterminal\.app$/.test(location.hostname)) {
+    var visitor = Number(DT.session('dt-visitor'));
+    if (visitor > 0) {
+      showVisits(visitor);
+    } else if (window.fetch) {
+      fetch('https://abacus.jasoncameron.dev/hit/dumbterminal.app/visits', { credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var n = data && Math.floor(Number(data.value));
+          if (n > 0) { DT.session('dt-visitor', String(n)); showVisits(n); }
+        })
+        .catch(function () { /* no counter today */ });
+    }
+  }
+
   // ---- Now and then (every 1 to 3 minutes), a bright line sweeps down the screen, like a tube refreshing. ----
   if (!DT.still()) {
     var sweep = function () {

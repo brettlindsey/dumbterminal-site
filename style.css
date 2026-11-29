@@ -206,6 +206,10 @@ html.js:not(.headline) .hero h1 { visibility: hidden; animation: headline-late 0
 .clock .time { font-size: 2.2rem; line-height: 1.2; color: var(--bright); text-shadow: 0 0 10px var(--glow); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-content: start; }
 .foot-links a { padding: 0.1rem 0.2rem; }
+.visits { grid-column: 1 / -1; margin: 0; }
+.odo { display: inline-flex; gap: 2px; vertical-align: middle; margin-left: 0.3rem; }
+.odo span { min-width: 1.1em; padding: 0.05rem 0.15rem; text-align: center; color: var(--bright); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 3px; text-shadow: 0 0 6px var(--glow); font-variant-numeric: tabular-nums; }
 .legal { grid-column: 1 / -1; margin: 0; }
 .legal { font-size: 0.75rem; }
 
