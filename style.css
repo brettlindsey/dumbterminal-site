@@ -329,7 +329,7 @@ html[data-theme="rainbow"] h1, html[data-theme="rainbow"] h2 {
 
 /* ---- Screenshots: a phone frame, the home screen's arrival, the slow modem, the channel-flip TV ---- */
 .split { max-width: 50rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 2.5rem; align-items: center; margin-top: 2.2rem; }
-@media (max-width: 640px) { .split { grid-template-columns: 1fr; justify-items: center; } .split .term { justify-self: stretch; } }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; justify-items: center; } .split .term, .split .macwin { justify-self: stretch; } .split .macwin { width: auto; } }
 .term p { font-family: var(--mono); font-size: 0.9rem; margin: 0 0 0.35rem; }
 .term p:last-child { font-family: var(--body); font-size: 1rem; margin-top: 1rem; max-width: 30rem; }
 .phone { position: relative; margin: 0; width: clamp(200px, 62vw, 240px); aspect-ratio: 540 / 1174; border-radius: 32px; overflow: hidden;
@@ -558,13 +558,8 @@ body:has(.shell:not([hidden])) .packets { display: none; }
 @keyframes ping-reply { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-26px); } }
 
 /* ./mac: the Mac version's window, drawn in text. */
-.macwin { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #000; overflow: hidden; box-shadow: 0 0 24px var(--glow); max-width: 100%; }
+.macwin { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #000; overflow: hidden; box-shadow: 0 0 24px var(--glow); width: 32.5rem; max-width: 100%; }
 .macwin-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
 .macwin-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
 .macwin-bar span { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
-.macwin pre { margin: 0; padding: 0.9rem 1.1rem 1.1rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.45; color: var(--text); text-shadow: 0 0 6px var(--glow); overflow-x: auto; }
-.macwin .dim { color: var(--dim); }
-.macwin .hl { background: var(--text); color: var(--bg); text-shadow: none; }
-.macwin .caret { display: inline-block; width: 0.6em; height: 1.05em; vertical-align: -0.15em; background: var(--text); animation: macwin-blink 1.1s steps(1) infinite; }
-@keyframes macwin-blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .macwin .caret { animation: none; } }
+.macwin img { display: block; width: 100%; height: auto; }
