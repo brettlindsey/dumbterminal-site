@@ -271,6 +271,7 @@
     "tap the version number five times.",
     "say no to the local network. we won't take it well.",
     "tap the greeting three times.",
+    "pull home down five times. try the oldest fix.",
     "the last line of settings is someone.",
     "some words misfire. watch long enough.",
     "site: some channels only show static. wait.",
