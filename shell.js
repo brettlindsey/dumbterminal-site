@@ -178,7 +178,7 @@
     });
   }
 
-  // ---- Root: the prompt turns to #, and the page says so, with a way to the beta. ----
+  // ---- Root: the prompt turns to #, and the page says so, with a way to the App Store. ----
   DT.root = function () {
     document.documentElement.classList.add('root');
     refreshPrompts();
@@ -189,7 +189,7 @@
     var text = document.createElement('span');
     text.textContent = '# root access granted. ';
     var link = document.createElement('a');
-    link.href = '/#beta';
+    link.href = 'https://apps.apple.com/app/id6838130064';
     link.textContent = 'the real thing is in the app →';
     link.addEventListener('click', function () { DT.shell.close(); });
     var x = document.createElement('button');
