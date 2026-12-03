@@ -137,7 +137,16 @@ html.js:not(.headline) .hero h1 { visibility: hidden; animation: headline-late 0
 }
 .button.ghost { background: transparent; color: var(--text); box-shadow: none; border-color: var(--line); }
 .button:hover, .button:focus-visible { background: var(--text); color: var(--bg); border-color: var(--text); }
-.store img { height: 50px; width: auto; margin-bottom: 0.6rem; }
+/* The hero's QR code (computers only): dark squares on the theme's bright ink, the way a camera expects. */
+.get { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; margin: 1.4rem 0 0.8rem; }
+.get .actions { margin: 0; }
+.qr { display: none; gap: 0.8rem; align-items: center; width: max-content; text-decoration: none;
+      font: 0.8rem/1.5 var(--mono); color: var(--dim); text-transform: var(--case); }
+.qr svg { display: block; width: 132px; height: 132px; border-radius: 8px; box-shadow: 0 0 12px var(--glow); }
+.qr .qr-paper { fill: var(--text); }
+.qr .qr-ink { fill: var(--bg); }
+.qr:hover, .qr:focus-visible { background: none; color: var(--text); }
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) { .qr { display: flex; } .get { flex-wrap: nowrap; } }
 .note { font-size: 0.82rem; }
 
 /* The toy: a tiny Mac above a dashed trackpad, under man dumbterminal */
