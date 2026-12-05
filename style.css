@@ -146,7 +146,42 @@ html.js:not(.headline) .hero h1 { visibility: hidden; animation: headline-late 0
 .qr .qr-paper { fill: var(--text); }
 .qr .qr-ink { fill: var(--bg); }
 .qr:hover, .qr:focus-visible { background: none; color: var(--text); }
-@media (hover: hover) and (pointer: fine) and (min-width: 700px) { .qr { display: flex; } .get { flex-wrap: nowrap; } }
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) { .qr { display: flex; } }
+/* The way to the App Store: one of four per visit (getapp.js). Apple's badge can't be recoloured, so these are drawn. */
+.ga-type { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; background: var(--panel); border: 1px solid var(--accent);
+           border-radius: var(--radius); font: 700 1rem var(--mono); color: var(--text); text-decoration: none; text-transform: var(--case);
+           box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ga-cur { display: inline-block; width: 0.6em; height: 1.1em; margin-left: -0.3rem; background: currentColor; vertical-align: -0.2em; animation: ga-blink 1s steps(1) infinite; }
+.ga-ret { margin-left: 0.4rem; font-weight: 400; font-size: 0.75rem; color: var(--dim); border: 1px solid var(--line); border-radius: 5px; padding: 0.1rem 0.45rem; white-space: nowrap; }
+.ga-type:hover .ga-ret, .ga-type:focus-visible .ga-ret { color: var(--bg); border-color: var(--bg); }
+@keyframes ga-blink { 50% { opacity: 0; } }
+@media (max-width: 420px) { .ga-ret { display: none; } }
+.ga-modem { display: flex; flex-direction: column; gap: 0.3rem; }
+.ga-bar { font: 0.78rem/1.4 var(--mono); color: var(--dim); white-space: pre; text-transform: var(--case); }
+.ga-bar b { font-weight: 400; color: var(--text); }
+.ga-keywrap, .ga-diskwrap { display: flex; gap: 0.55rem; }
+.ga-keywrap { flex-direction: column; }
+.ga-diskwrap { align-items: center; gap: 1rem; }
+.ga-keywrap .dim, .ga-diskwrap .dim { font: 0.78rem/1.55 var(--mono); text-transform: var(--case); }
+.ga-key { display: inline-flex; flex-direction: column; justify-content: space-between; width: 12rem; height: 4.6rem; padding: 0.5rem 0.8rem 0.55rem;
+          border-radius: 12px; font: 700 1rem var(--mono); color: var(--on-accent); text-decoration: none; text-transform: var(--case);
+          background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent));
+          box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--accent) 60%, black), 0 6px 0 color-mix(in srgb, var(--accent) 40%, black), 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent);
+          transition: transform 0.08s, box-shadow 0.08s; }
+.ga-key small { font-weight: 400; font-size: 0.72rem; opacity: 0.8; }
+.ga-key span { display: flex; justify-content: space-between; align-items: baseline; }
+.ga-key em { font-style: normal; font-size: 1.5rem; line-height: 1; }
+.ga-key:hover, .ga-key:focus-visible { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent)); color: var(--on-accent);
+          transform: translateY(4px); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--accent) 60%, black), 0 2px 0 color-mix(in srgb, var(--accent) 40%, black); }
+.ga-disk { position: relative; flex: none; display: block; width: 8.4rem; height: 8.4rem; background: var(--panel); border: 2px solid var(--text); border-radius: 6px;
+           clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 0 100%); box-shadow: 0 0 18px var(--glow); transition: transform 0.15s; }
+.ga-shut { position: absolute; top: 0; left: 22%; width: 52%; height: 34%; border: 2px solid var(--text); border-top: 0; background: var(--bg); }
+.ga-shut::after { content: ""; position: absolute; right: 14%; top: 18%; width: 20%; height: 58%; background: var(--text); }
+.ga-label { position: absolute; left: 10%; right: 10%; bottom: 8%; height: 46%; padding: 0.3rem 0.4rem; border-radius: 3px; background: var(--text); color: var(--bg);
+            font: 700 0.62rem/1.25 var(--mono); text-transform: var(--case); }
+.ga-label i { display: block; font-style: normal; font-weight: 400; opacity: 0.8; }
+.ga-disk:hover, .ga-disk:focus-visible { background: var(--panel); transform: translateY(-3px) rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) { .ga-cur { animation: none; } .ga-key, .ga-disk { transition: none; } .ga-disk:hover, .ga-disk:focus-visible { transform: none; } }
 .note { font-size: 0.82rem; }
 
 /* The toy: a tiny Mac above a dashed trackpad, under man dumbterminal */
