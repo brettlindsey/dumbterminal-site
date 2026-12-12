@@ -272,6 +272,7 @@
     "say no to the local network. we won't take it well.",
     "tap the greeting three times.",
     "pull home down five times. try the oldest fix.",
+    "three screenshots of home. say cheese.",
     "the last line of settings is someone.",
     "some words misfire. watch long enough.",
     "site: some channels only show static. wait.",
